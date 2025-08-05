@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 191, 0;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 20, 20, 0;
+  --amber-primary: #ffbf00;
+  --amber-secondary: #ff8c00;
+  --amber-dark: #cc9900;
+  --amber-light: #ffcc33;
+  --terminal-bg: #1a1a00;
+  --terminal-border: #ff8c00;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", "Consolas", "source-code-pro", monospace;
+  background: #000000;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(to bottom, #000000, #1a1a00);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom scrollbar - Terminal style */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff8c00;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffbf00;
+}
+
+/* Terminal cursor animation */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+/* Glitch effect for headers */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.glitch:hover {
+  animation: glitch 0.3s;
+}
+
+/* Terminal-style background effect */
+@keyframes matrix {
+  0% {
+    transform: translateY(-100vh);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.matrix-bg::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, transparent, transparent 98px, rgba(255, 191, 0, 0.03) 100px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Update the font family reference */
+.font-mono {
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", "Consolas", "source-code-pro", monospace;
+}
+
+/* Terminal glow effects */
+.terminal-glow {
+  text-shadow: 0 0 5px #ff8c00, 0 0 10px #ff8c00, 0 0 15px #ff8c00;
+}
+
+.amber-glow {
+  box-shadow: 0 0 5px #ffbf00, 0 0 10px #ffbf00, 0 0 15px #ffbf00;
+}
+
+/* TV Static Effect */
+@keyframes static {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  10% {
+    transform: translateX(-5px) translateY(-10px);
+  }
+  20% {
+    transform: translateX(-10px) translateY(5px);
+  }
+  30% {
+    transform: translateX(5px) translateY(-5px);
+  }
+  40% {
+    transform: translateX(-5px) translateY(-10px);
+  }
+  50% {
+    transform: translateX(-10px) translateY(10px);
+  }
+  60% {
+    transform: translateX(5px) translateY(5px);
+  }
+  70% {
+    transform: translateX(-10px) translateY(-5px);
+  }
+  80% {
+    transform: translateX(10px) translateY(-10px);
+  }
+  90% {
+    transform: translateX(5px) translateY(10px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.tv-static {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.03;
+  background-image: radial-gradient(circle at 20% 80%, rgba(255, 191, 0, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 140, 0, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 191, 0, 0.2) 0%, transparent 50%);
+  background-size: 100px 100px, 150px 150px, 200px 200px;
+  animation: static 0.1s infinite linear;
+}
+
+.tv-static::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 191, 0, 0.05) 2px,
+      rgba(255, 191, 0, 0.05) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 140, 0, 0.03) 2px,
+      rgba(255, 140, 0, 0.03) 4px
+    );
+  animation: static 0.15s infinite linear reverse;
+}
+
+.tv-static::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
+  animation: static 0.2s infinite ease-in-out;
+}
+
+/* CRT Dialog Box Styles */
+.crt-dialog {
+  animation: crt-appear 0.5s ease-out;
+  filter: contrast(1.2) brightness(1.1);
+}
+
+@keyframes crt-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+    filter: blur(2px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* CRT Scanlines Effect */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 191, 0, 0.1) 2px,
+    rgba(255, 191, 0, 0.1) 4px
+  );
+  animation: crt-scanlines-move 0.1s linear infinite;
+}
+
+@keyframes crt-scanlines-move {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+/* CRT Flicker Effect */
+.crt-flicker {
+  animation: crt-flicker 0.15s infinite linear alternate;
+}
+
+@keyframes crt-flicker {
+  0% {
+    opacity: 1;
+  }
+  2% {
+    opacity: 0.98;
+  }
+  4% {
+    opacity: 0.92;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.99;
+  }
+  72% {
+    opacity: 0.98;
+  }
+  78% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* CRT Glow Effect */
+.crt-dialog::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: radial-gradient(ellipse at center, rgba(255, 191, 0, 0.3) 0%, transparent 70%);
+  border-radius: inherit;
+  z-index: -1;
+  animation: crt-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes crt-glow {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
